@@ -1,3 +1,4 @@
+import logging
 import time
 import requests
 
@@ -10,6 +11,8 @@ HEADERS = {
 
 MAX_RETRIES = 5
 BACKOFF_BASE_S = 2.0
+
+logger = logging.getLogger(__name__)
 
 
 def build_product_url(handle: str) -> str:
@@ -28,7 +31,7 @@ def fetch_product(session: requests.Session, handle: str, timeout: float = 3) ->
 
             if resp.status_code == 429:
                 wait = BACKOFF_BASE_S * attempt
-                print(f"  Rate limited - waiting {wait:.1f}s...")
+                logger.warning(f"Rate limited - waiting {wait:.1f}s...")
                 time.sleep(wait)
                 continue
 
@@ -39,7 +42,7 @@ def fetch_product(session: requests.Session, handle: str, timeout: float = 3) ->
             if attempt == MAX_RETRIES:
                 raise
             wait = BACKOFF_BASE_S * attempt
-            print(f"  Request error ({e}) - retrying in {wait:.1f}s...")
+            logger.warning(f"Request error ({e}) - retrying in {wait:.1f}s...")
             time.sleep(wait)
 
     raise RuntimeError("Exhausted retries fetching product data")

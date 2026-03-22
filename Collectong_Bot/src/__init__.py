@@ -1,0 +1,1 @@
+"""Collectong Bot source package."""

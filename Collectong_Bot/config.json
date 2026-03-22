@@ -3,5 +3,11 @@
   "poll_interval_ms": 500,
   "quantity": 1,
   "open_browser": true,
-  "sound_alert": true
+  "sound_alert": true,
+  "auto_checkout": false,
+  "auto_checkout_timeout": 30,
+  "captcha_enabled": false,
+  "captcha_solver_type": "manual",
+  "donation_url": "",
+  "headless_browser": false
 }
